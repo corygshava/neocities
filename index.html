@@ -8,6 +8,8 @@
 	<link rel="shortcut icon" href="./favicon.webp" type="image/webp">
 
 	<link href="./style.css" rel="stylesheet" type="text/css" media="all">
+	<link href="./widgets.css" rel="stylesheet" type="text/css" media="all">
+
 	<link href="./_assets/css/coryG_base.css" rel="stylesheet" type="text/css" media="all">
 	<link href="./_assets/css/fa-all.css" rel="stylesheet" type="text/css" media="all">
 	<link href="./_assets/css/w3.css" rel="stylesheet" type="text/css" media="all">
@@ -22,7 +24,26 @@
 	<script src="./_assets/js/toappend.js"></script>
 	<script src="./_assets/js/customalerter.js"></script>
 	<script src="./_assets/js/coryG_UIOps.js"></script>
+	<script src="./_assets/js/SuperScript.js"></script>
 	<script src="./_assets/js/app.js"></script>
+
+	<script src="./_local/js/app.js"></script>
+
+	<style>
+		.circle_btn{
+			--s: 40px;
+			width: var(--s);
+			height: var(--s);
+		}
+		.widgets_overlay{
+			position: fixed;
+			width: auto;
+			height: auto;
+			bottom: 30px;
+			right: 0;
+			z-index: 3;
+		}
+	</style>
 </head>
 <body data-mode="dark_">
 	<div class="body_container">
@@ -78,6 +99,58 @@
 		</div>
 	</div>
 
+	<div class="flow gap-sm spacy-tn" style="position: fixed;bottom: 20%;left: 0;z-index: 3;">
+		<button class="btn circle_btn altmodetxt bg-dark" data-myclass="btn circle_btn" data-runme="toggle_ui_mode" id="mode_indicator"><i class="fa fa-moon"></i></button>
+		<button class="btn circle_btn altmodetxt themebg" data-toggler='#mydial_1' data-onshow="flex"><i class="fa fa-clock"></i></button>
+	</div>
+
+	<div class="widgets_overlay">
+		<div class="dial_1 slide-l" id="mydial_1">
+			<svg class="dials_gfx border_" viewbox="0 0 248 248">
+				<defs>
+					<mask id="ticks_mask">
+						<rect cx="124" cy="124" width="50px" height="50px" fill="white"/>
+					</mask>
+                    
+                    <rect id="maingra" cx="124" cy="124" width="50px" height="50px" fill="white"/>
+                    <linearGradient id="maingrad" x1="0%" y1="0%" x2="100%" y2="100%" style="transform: rotate(90deg) translateX(-0.5px);">
+                        <stop offset="0%" style="stop-color: rgb(255, 81, 0)"></stop>
+						<stop offset="20%" style="stop-color: yellow"></stop>
+						<stop offset="40%" style="stop-color: dodgerblue;offset: 20%;"></stop>
+                        <stop offset="60%" style="stop-color: cyan"></stop>
+						<stop offset="80%" style="stop-color: yellow"></stop>
+						<stop offset="84%" style="stop-color: #ff0052;"></stop>
+						<stop offset="100%" style="stop-color: #05008f;"></stop>
+					</linearGradient>
+                    <linearGradient id="nightgrad" x1="0%" y1="0%" x2="100%" y2="100%" style="transform: rotate(90deg) translateX(-0.5px);">
+                        <stop offset="0%" style="stop-color: rgb(0 47 255);"></stop>
+						<stop offset="40%" style="stop-color: #020039;"></stop>
+					</linearGradient>
+				</defs>
+				<circle cx=124 cy=124 r="100" class="main_holder"/>
+				<circle cx=124 cy=124 r="100" class="main_track"/>
+				<circle cx=124 cy=124 r="100" class="ticks" _mask="url(#ticks_mask)"/>
+				<circle cx=124 cy=124 r="100" class="progress" data-subrole="time_progressor"/>
+				<circle cx=124 cy=124 r="50%" class="temp" data-subrole="time_progressor_"/>
+			</svg>
+			<div class="deets" data-role="timer_details">
+				<div class="centro">
+					<i class="fa fa-sun w3-text-green" data-role="daytime_icon"></i>
+					<div class="flow centroid" style="gap:0">
+						<span class="perc" data-subrole="percentage">32%</span>
+						<small>remaining</small>
+					</div>
+				</div>
+
+				<div class="subnote">
+					<div class="info">
+						<span data-subrole="time">12:32 PM</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
 	<footer>
 		<div>&copy; Cory_Inspyres</div>
 		<div><span class="signature">CoryInspyres</span></div>
@@ -85,12 +158,25 @@
 
 	<script>
 		alert_info('loaded');
+		let dial_1 = {};
 
 		window['inform_not_ready'] = () => {
 			alert_warning('feature not ready yet');
 		}
 
+		window['start_running'] = () => {
+			init_dials();
+		}
+
+		function init_dials() {
+			dial_1 = new dials1('#mydial_1');
+		}
+
 		callOnLoad.push({act: setup_uimode});
+		callOnLoad.push({act: start_running});
+
+		// code for the dials
+
 	</script>
 </body>
 </html>
