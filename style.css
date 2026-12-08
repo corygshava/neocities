@@ -1,9 +1,338 @@
-/* CSS is how you can add style to your website, such as colors, fonts, and positioning of your
-   HTML content. To learn how to do something, just try searching Google for questions like
-   "how to change link color." */
-
-body {
-  background-color: white;
-  color: black;
-  font-family: Verdana;
+/* move to fonts.css later */
+/* fonts */
+@font-face{
+	font-family: 'Cochocib';
+	src: url('./_local/fonts/Cochocib Script Free.otf');
 }
+@font-face{
+	font-family: 'GALS';
+	src: url('./_local/fonts/GALS.ttf');
+}
+@font-face{
+	font-family: 'LeagueScript';
+	src: url('./_local/fonts/LeagueScriptNumberOne.otf');
+}
+@font-face{
+	font-family: 'METROLOX';
+	src: url('./_local/fonts/METROLOX.ttf');
+}
+@font-face{
+	font-family: 'Odin';
+	src: url('./_local/fonts/Odin Rounded - Regular.otf');
+}
+@font-face{
+	font-family: 'VarelaRound';
+	src: url('./_local/fonts/VarelaRound-Regular.ttf');
+}
+@font-face{
+	font-family: 'Zero';
+	src: url('./_local/fonts/Zero.ttf');
+}
+
+:root{
+	--fancyfont: 'metrolox';
+	--bodyfont: 'odin' !important;
+	--bodyfont_2: 'varelaround';
+	--handwriting: 'LeagueScript';
+	--handwriting_2: 'Cochocib';
+	--heading_font: 'Zero';
+
+	--themecolor: rgb(0, 140, 255) !important;
+	--theme_glass: #2f48d7ab;
+	--seccolor: purple;
+
+	--round: 12px;
+
+	--gradcol: #fff;
+}
+
+[data-mode="dark"]{
+	--gradcol: #111;
+}
+
+*{
+	box-sizing: border-box;
+}
+body {
+	background-color: #e7f2f5;
+	color: #1e1e1e;
+	font-family: var(--bodyfont) !important;
+	display: flex;
+	margin: 0;
+
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+.body_container{
+	max-width: 1320px;
+	padding: 0 0 64px 0;
+}
+
+/* typography */
+	h1, h2, h3, h4, h5, h6 {
+		font-family: var(--heading_font) !important;
+		font-weight: 400;
+		margin: 10px 0;
+	}
+	.fancyhead{
+		font-family: var(--fancyfont) !important;
+		letter-spacing: 2px;
+	}
+	.heading_font{
+		font-family: var(--heading_font) !important;
+	}
+	.signature{
+		font-family: var(--handwriting_2) !important;
+		font-weight: 800;
+	}
+	.handwriting{
+		font-family: var(--handwriting) !important;
+		font-weight: 800;
+	}
+
+/* header */
+	header{
+		padding: 24px;
+		/*background-color: black;*/
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		flex-direction: column;
+		gap: 12px;
+		text-align: center;
+	}
+	header .welcome {
+		position: relative;
+		min-width: 300px;
+		width: 100%;
+		text-align: center;
+	}
+	header .welcome span {
+		display: block;
+		background-image: linear-gradient(80deg, red, purple);
+		font-size: 4.2rem;
+		font-weight: 800;
+		color: transparent;
+		background-clip: text;
+		filter: brightness(100%) saturate(300%);
+		letter-spacing: 7px;
+	}
+	header .welcome::after {
+		display: block;
+		position: absolute;
+		top: 0;
+		width: 100%;
+		content: ' ';
+		background-image: url('./_local/imgs/pattern_1.webp');
+		z-index: 2;
+		opacity: 0.7;
+		height: 100%;
+		mix-blend-mode: lighten;
+		filter: invert(1);
+	}
+
+	header .con{
+		max-width: 700px;
+	}
+	header .navlinks{
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		justify-content: center;
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+	header .navlinks a {
+		display: inline-block;
+		text-decoration: none;
+		color: var(--theme_glass);
+		padding: 4px 16px;
+		border: 1px solid var(--themecolor);
+		border-radius: var(--round);
+		position: relative;
+		overflow: hidden;
+	}
+	header .navlinks a:hover {
+		scale: 1.1;
+		color: #fff !important;
+	}
+	header .navlinks a.active {
+		background: var(--themecolor);
+		color: #fff !important;
+		overflow: hidden;
+	}
+	header .navlinks a::before {
+		content: '';
+		width: 50%;
+		position: absolute;
+		bottom: -32%;
+		left: -13%;
+		background: radial-gradient(#62ff24, transparent);
+		height: 30px;
+		filter: blur(8px);
+		opacity: 0;
+	}
+	header .navlinks a.active::before {
+		opacity: 1;
+	}
+
+	header .navlinks a::after {
+		content: '';
+		/* background: var(--clr-panelbg); */
+		background: var(--themecolor);
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		translate: -100% 0;
+		z-index: -1;
+		transition: 0.7s;
+		border-radius: 50%;
+		opacity: 0.1;
+	}
+	header .navlinks a:hover::after {
+		translate: 0 0;
+		border-radius: 0;
+		opacity: 1;
+	}
+
+	[data-mode="dark"] header .welcome::after {
+		mix-blend-mode: darken;
+		opacity: 0.7;
+	}
+	[data-mode="dark"] header .welcome span {
+		background-image: linear-gradient(80deg, rgb(0 121 255), rgb(40 235 10));
+	}
+	[data-mode="dark"] header .navlinks a {
+		color: grey;
+	}
+
+/* footer */
+	footer {
+		position: fixed;
+		bottom: 0;
+		width: 100%;
+		pointer-events: none;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		gap: 80px;
+		padding: 32px;
+		background-image: linear-gradient(0deg, var(--gradcol) 50%, transparent);
+	}
+
+/* profile section */
+	.profile_section{
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: center;
+		margin: 20px 0;
+		gap: 32px;
+		/* border: 1px solid red; */
+	}
+	.profile_section .photo{
+		flex: 0 1 280px;
+	}
+	.profile_section .profile_img{
+		min-width: 300px;
+		object-fit: cover;
+		display: inline-block;
+		width: 100%;
+		aspect-ratio: 3/3.3;
+	}
+
+	.profile_section .polaroid {
+		background: white;
+		/* padding: 12px; */
+		position: relative;
+		scale: 0.97;
+		transform: rotate3d(0.5, 1.5, 0.8, -12deg);
+		overflow: hidden;
+		box-shadow: 10px 15px 22px 6px #82fff342, -10px -15px 32px 8px #77ff9d21, -10px 15px 50px 4px #ff079652;
+		border-radius: var(--roundness);
+	}
+	.profile_section .polaroid .caption {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		width: 100%;
+		padding: 24px;
+		color: #333 !important;
+		font-weight: 800;
+		/*background-image: linear-gradient(0deg, #fff 5%, transparent 23%);*/
+		background: transparent;
+		background-position: -153px 65px,0 0;
+		background-repeat: no-repeat;
+		z-index: 3;
+	}
+	.profile_section .polaroid::before {
+		content: '';
+		position: absolute;
+		/* background: red; */
+		width: 100%;
+		height: 64%;
+		bottom: 0;
+		z-index: 1;
+		background-image: linear-gradient(0deg, #fff,transparent 69%);
+	}
+	.profile_section .polaroid .caption span{
+		font-size: 0.8rem;
+	}
+
+	/* flare effects */
+	.profile_section .polaroid .fx {
+		position: absolute;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+		/* background: black; */
+		top: 0;
+		left: 0;
+		z-index: 2;
+		mix-blend-mode: hard-light;
+	}
+	.profile_section .polaroid .fx .fx1 {
+		position: absolute;
+		top: 65%;
+		left: -15%;
+		--s: 193px;
+		height: var(--s);
+		width: var(--s);
+		background-image: radial-gradient(40% 40%, #88ff40,transparent);
+		/* mix-blend-mode: screen; */
+		filter: blur(12px);
+		opacity: 1;
+	}
+	.profile_section .polaroid .fx .fx2 {
+		position: absolute;
+		top: 50%;
+		left: 14%;
+		--s: 193px;
+		height: var(--s);
+		width: var(--s);
+		background-image: radial-gradient(41% 46%, #24cce8, transparent);
+		/* mix-blend-mode: screen; */
+		filter: blur(12px);
+		opacity: 0.7;
+	}
+	.profile_section .polaroid .fx .fx3 {
+		position: absolute;
+		top: 43%;
+		left: -10%;
+		--s: 193px;
+		height: var(--s);
+		width: var(--s);
+		background-image: radial-gradient(41% 46%, #24e848, transparent);
+		/* mix-blend-mode: screen; */
+		filter: blur(12px);
+		opacity: 0.7;
+	}
+
+	.profile_section .profile_desc {
+		flex: 0 1 400px;
+		padding: 32px;
+	}

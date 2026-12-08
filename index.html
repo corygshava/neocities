@@ -3,16 +3,94 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>The web site of coryinspyres</title>
-	<link href="/style.css" rel="stylesheet" type="text/css" media="all">
+	<title>Coryinspyres web space</title>
+
+	<link rel="shortcut icon" href="./favicon.webp" type="image/webp">
+
+	<link href="./style.css" rel="stylesheet" type="text/css" media="all">
+	<link href="./_assets/css/coryG_base.css" rel="stylesheet" type="text/css" media="all">
+	<link href="./_assets/css/fa-all.css" rel="stylesheet" type="text/css" media="all">
+	<link href="./_assets/css/w3.css" rel="stylesheet" type="text/css" media="all">
+	<link href="./_assets/css/coryG_UIOps.css" rel="stylesheet" type="text/css" media="all">
+	<link href="./_assets/css/animate.css" rel="stylesheet" type="text/css" media="all">
+
+	<link href="./_assets/_vendor/bootstrap.min.css" rel="stylesheet" type="text/css" media="all">
+
+	<script src="./_assets/_vendor/jquery-3.6.0.min.js"></script>
+	<script src="./_assets/_vendor/bootstrap.min.js"></script>
+
+	<script src="./_assets/js/toappend.js"></script>
+	<script src="./_assets/js/customalerter.js"></script>
+	<script src="./_assets/js/coryG_UIOps.js"></script>
+	<script src="./_assets/js/app.js"></script>
 </head>
-<body>
+<body data-mode="dark_">
 	<div class="body_container">
 		<header>
-			<h1>Welcome to my Website!</h1>
+			<h1 class="welcome fancyhead">
+				<span>Welcome Surfer</span>
+			</h1>
 
-			<p>Hi there so this is a site im making to show off my creations, basically a collection of stuff im working on. anyway thats all maybe ill make it work after going through some <a href="https://neocities.org/tutorials">HTML tutorials</a>!</p>
+			<div class="con">
+				<p>Hi, no idea how you got here but hope you find what youre looking for.</p>
+				<div class="navlinks">
+					<a href="#" class="active">Bio</a>
+					<a href="#" data-runme="inform_not_ready">homedarium</a>
+					<a href="#" data-runme="inform_not_ready">Blogatassium</a>
+					<a href="#" data-runme="inform_not_ready">gallerium</a>
+					<a href="#" data-runme="inform_not_ready">contacterium</a>
+					<a href="#" data-runme="inform_not_ready">compendium</a>
+				</div>
+			</div>
 		</header>
+
+		<div class="main" data-role="main_interface">
+			<div class="profile_section">
+				<div class="photo slide-r">
+					<div class="polaroid">
+						<img src="./_local/imgs/use_profile_1.webp" class="profile_img" loading="lazy">
+						<div class="fx">
+							<div class="fx1"></div>
+							<div class="fx2"></div>
+							<div class="fx3"></div>
+						</div>
+						<div class="caption">
+							<h2>Cory Inspyres</h2>
+							<span class="handwriting_">just another human trying to live before i die</span>
+						</div>
+					</div>
+				</div>
+				<div class="profile_desc slide-l">
+					<h2>Bio</h2>
+					<p>
+						Hi, im Cory. Im an introvert hence the no actual picture on my page
+					</p>
+					<p>
+						Im a <b>25</b> year old young man born and raised in Kenya. I make <b class="themetxt">Animations</b> and games as a hobby and i make systems and websites as a job.
+					</p>
+					<p>
+						I want to be able to make pieces of art that will inspire and make people feel better no matter their situation, even if its just for a little while, 
+						how will I do that? well even I dont know 😅.
+						but join me as i try to do it anyway
+					</p>
+				</div>
+			</div>
+		</div>
 	</div>
+
+	<footer>
+		<div>&copy; Cory_Inspyres</div>
+		<div><span class="signature">CoryInspyres</span></div>
+	</footer>
+
+	<script>
+		alert_info('loaded');
+
+		window['inform_not_ready'] = () => {
+			alert_warning('feature not ready yet');
+		}
+
+		callOnLoad.push({act: setup_uimode});
+	</script>
 </body>
 </html>
