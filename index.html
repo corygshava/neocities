@@ -28,6 +28,7 @@
 	<script src="./_assets/js/app.js"></script>
 
 	<script src="./_local/js/app.js"></script>
+	<script src="./_local/js/widgets.js"></script>
 
 	<style>
 		.circle_btn{
@@ -48,7 +49,7 @@
 <body data-mode="dark_">
 	<div class="body_container">
 		<header>
-			<h1 class="welcome fancyhead">
+			<h1 class="welcome fancyhead flowline overflow" data-role="main_heading" style="opacity: 0;" data-mytext="welcome surfer">
 				<span>Welcome Surfer</span>
 			</h1>
 
@@ -158,26 +159,71 @@
 	</footer>
 
 	<script>
-		alert_info('loaded');
 		let dial_1 = {};
+		window['global_uis'] = {};			// important uis
+		window['global_anims'] = {};		// all my anims
 
-		window['inform_not_ready'] = () => {
-			alert_warning('feature not ready yet');
+		function init_uis() {
+			// get uis
+			let welcome_mat = document.querySelector('[data-role="main_heading"]');
+
+			// add shit to them if i need to
+			let txt = welcome_mat.dataset.mytext;
+			let outht = txt.split("").map(t => {let cl = t == " " ? "spacy-sm" : "";return mekTag('span',t,cl)}).join("");
+			welcome_mat.innerHTML = outht;
+
+			// add to the main ui thingy so i dont have to write 50 variables
+			global_uis = {
+				...global_uis,
+				welcome_mat,
+			};
 		}
 
-		window['start_running'] = () => {
-			init_dials();
+		function init_anims() {
+			// this should run after init_uis to prevent the world from freezing to death
+			// initiacolitrix
+			let dft_timing = {
+				duration: 700,
+				easing: "ease-out",
+				fill: "forwards"
+			};
+			let dft_timing_delay = {
+				...dft_timing,
+				delay: 300,
+			}
+
+			let fadein = [
+				{opacity: 0},
+				{opacity: 1}
+			];
+
+			// anim objects
+			let anim_obj = {
+				item: 'welcome_mat',
+				inner_sel: '^',
+				timing: dft_timing,
+				keyframes: fadein,
+				stagger: 0,
+			};
+			let welcome_anim = {
+				item: 'welcome_mat',
+				inner_sel: '^',
+				timing: dft_timing,
+				keyframes: fadein,
+				stagger: 0,
+			}
+
+			global_anims = {
+				...global_anims,
+				welcome_anim,
+			}
 		}
 
-		function init_dials() {
-			dial_1 = new dials1('#mydial_1');
+		function start_anims() {
+			// animate welcome thingy
+			let uis = global_uis;
+			let welcome_mat = uis.welcome_mat;
 		}
-
-		callOnLoad.push({act: setup_uimode});
-		callOnLoad.push({act: start_running});
-
-		// code for the dials
-
 	</script>
 </body>
 </html>
