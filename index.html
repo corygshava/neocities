@@ -27,8 +27,8 @@
 	<script src="./_assets/js/SuperScript.js"></script>
 	<script src="./_assets/js/app.js"></script>
 
-	<script src="./_local/js/app.js"></script>
 	<script src="./_local/js/widgets.js"></script>
+	<script src="./_local/js/app.js"></script>
 
 	<style>
 		.circle_btn{
@@ -161,7 +161,7 @@
 	<script>
 		let dial_1 = {};
 		window['global_uis'] = {};			// important uis
-		window['global_anims'] = {};		// all my anims
+		window['global_anims'] = [];		// all my anims
 
 		function init_uis() {
 			// get uis
@@ -181,17 +181,21 @@
 
 		function init_anims() {
 			// this should run after init_uis to prevent the world from freezing to death
+			alert_info("starting anims");
+
 			// initiacolitrix
 			let dft_timing = {
 				duration: 700,
 				easing: "ease-out",
-				fill: "forwards"
+				fill: "forwards",
+				delay: 0,
 			};
 			let dft_timing_delay = {
 				...dft_timing,
 				delay: 300,
 			}
 
+			// anims
 			let fadein = [
 				{opacity: 0},
 				{opacity: 1}
@@ -199,30 +203,100 @@
 
 			// anim objects
 			let anim_obj = {
-				item: 'welcome_mat',
+				item: '',
 				inner_sel: '^',
 				timing: dft_timing,
 				keyframes: fadein,
 				stagger: 0,
+				onstart_delay: 0,
+
+				onstart: () => {},
+				onend: () => {},
 			};
+
 			let welcome_anim = {
+				...anim_obj,
 				item: 'welcome_mat',
 				inner_sel: '^',
-				timing: dft_timing,
 				keyframes: fadein,
 				stagger: 0,
+			}
+			let welcome_inner_anim = {
+				...anim_obj,
+				item: 'welcome_mat',
+				inner_sel: 'span',
+				keyframes: fadein,
+				stagger: 200,
+				onstart_delay: 1000,
+				timing: {
+					...dft_timing,
+					delay: 1000,
+				},
+				onstart: () => {
+					let mat = global_uis['welcome_mat'];
+					mat.style.opacity = 1;
+					let spans = mat.querySelectorAll('span');
+					spans.forEach(s => {s.style.opacity = 0;});
+				}
 			}
 
-			global_anims = {
-				...global_anims,
-				welcome_anim,
-			}
+			alert_info('adding to list');
+			// global_anims.push(welcome_anim);
+			global_anims.push(welcome_inner_anim);
 		}
 
-		function start_anims() {
-			// animate welcome thingy
-			let uis = global_uis;
-			let welcome_mat = uis.welcome_mat;
+		function play_anims() {
+			alert_info("playing anims");
+			let anims = global_anims;
+
+			anims.forEach((f, n0) => {
+				let items = [];
+				let item = global_uis[f.item];
+				let is_nested = f.inner_sel != "^";
+				let stuff = {};
+				let total_runtime = f.timing.duration;
+
+				// get items based on the obj
+				if(item == undefined){
+					items = document.querySelectorAll(f.item);
+				} else {
+					items.push(item);
+				}
+
+				if(items.length == 0){
+					return;
+				}
+
+				// handle nested stuff
+				if(is_nested){
+					items.forEach((d, n1) => {
+						stuff[n1] = d.querySelectorAll(f.inner_sel);
+					});
+				} else {
+					stuff['main'] = items;
+				}
+
+				// start the anims
+				Object.keys(stuff).forEach((k, id) => {
+					let all = stuff[k];
+
+					all.forEach((a,n2) => {
+						let del = f.timing.delay;
+						del += f.stagger * n2;
+						total_runtime +=  del;
+						a.animate(f.keyframes,{...f.timing, delay: del});
+					})
+				});
+
+				// autoruns
+				f.my_end_timeout = setTimeout(() => {
+					f.onstart();
+				},f.onstart_delay);
+
+				f.my_end_timeout = setTimeout(() => {
+					f.onend();
+				},total_runtime);
+			})
 		}
 	</script>
 </body>

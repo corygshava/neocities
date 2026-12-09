@@ -1,0 +1,11 @@
+Neocities Adventures part 1
+setting up
+So this was kind of a short part since the site was pretty much using my coryg boilerplate setup i invented for my work. And before you start looking for a comment section, yes, some parts were made using AI but i had to rewrite it because i like having full control over things i make (i was told its a mental illness but thats a first world problem, so they were probably wrong).
+
+so the first thing i did was wire up the initialiser. So for this to make sense i need to tell you how my agency makes websites first (and dont worry its not a big nothingburger and yes, you will learn something and yes, you can skip this part if youre not interested, and yes its the same process i described towards the end of the previous blog).
+
+	the first thing we do is start off with a boilerplate, then we make the static ui (basically stuff that should always be on screen) then some demo dynamic UI (so we dont get a sandpaper lamppost shoved up our asses when we implement SSR) and after all that thats when we can get to scripting. At this point we set up a script tag which will be the place where our js code will live while we set it up. in the code we first create an initializer function, this is basically the thing that runs before anything else and sets up some variables we might need later, then we make other functions that will be required as the page runs and to top it all off we add to the callOnLoad list so the initializer only runs when the page is done loading and that sets off everything else we need.
+
+After this i made an object that holds all global_uis basically all the uis that never change and are always on screen and started by adding the welcome_mat to the list, also to make it easier to call most of these without having to do some actual black magic i made them all have roles and subroles similar to what i did in the dials sidequest. and that was it for this one, i didnt do much because it was in the same day i made the dials setup so I was too tired to do anything else so i called it a day.
+
+Anyway have a great day, and I hope you learnt something new from this

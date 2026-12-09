@@ -5,7 +5,8 @@ window['inform_not_ready'] = () => {
 window['start_running'] = () => {
 	init_dials();
 	init_uis();
-	start_anims();
+	init_anims();
+	play_anims();
 }
 
 function init_dials() {

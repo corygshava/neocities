@@ -1,0 +1,42 @@
+Neocities Adventures part 2
+making my page come alive
+so i had the idea to make my main page come alive. As someone who works in system development its rare that i get to make an interface that just works the way i want and not just the way that best serves a client.
+
+so for this one the idea was to create an animation system that i could turn into some kind of timeline later, if i wanted. I looked into using animejs which alot of the AI bros have been hyping up but i felt like i'd be going the easy route so instead i opted for my own route (as always). so the challenge was simple, how do i make something animate via code and how do i make it look and feel cohesive, like the idea was that the page would be slowly coming alive with each passing second.
+
+so for my approach to make sense you have to know how animations work in web pages (and dont worry its not a big nothingburger and yes, you will learn something and yes, you can skip this part if youre not interested, and yes you can use it too if you want).
+
+	so there are 2 ways to make animations, the first is using CSS which usually works just fine and the second is using js (usually helpful if youre a control freak like yours truly since you can call it, tie it to events and so on and so forth).
+
+	so in css you add animations using this declaration called @keyframes and you add the stages of the animation inside then you make a rule for an element to use the animation, and the second its displayed, the animation plays. good news is it runs as soon as its displayed, bad news is thats the only time it runs, you cant really do much with that but if all you want is a simple animation then it should be enough.
+
+	the second way is using js where you grab an element and call its .animate property and pass the keyframes and the timing data. the best thing about this is you can animate pretty much anything that qualifies as a valid css property and you can attach it to events, functions and hell, you can even do alot more if youre not afraid of all the mental strain that comes with an animation not working as intended.
+
+SO my philosophy for any kind of system is always simple, start by understanding a very simple concept, then prove it works, then i make a system based on it and just add stuff to it until it does what i want. In this case the simple concept was how js does animations and the thing i want is a simple animation timeline i can modify later. and all i had to do was figure out the whole system add stuff part
+
+so i came up with a list of things to do to make that happen which were:
+	1. make an anim_obj setup
+	2. make it robust and reusable
+	3. add it to some kind of list
+	4. make a function that plays the list from start to finish
+and that was my system
+
+so for the anim_obj i made it something that will have all the stuff id need. I didnt want to have to get the elements again so i just made it fetch uis from the global_ui i made earlier (in the previous blog entry). the original vision was for the letters to do their own individual appearance so i made an animation object also include an inner_selector for elements that might be inside somewhere and a special character that will tell the algo to just use the current object as the animation subject. but Cooory, how will it know if its working on a list or just one thing, to that i responded, well what if youre always working with a list for nested stuff and singulars for not nested stuff.
+
+after that was adding the props for timing and keyframes which i tried to make as simple as possible at least for now just so i get the hang of it. then i made a simple animation object for the welcome_anim which will be important later.
+
+i also added onstart and onend methods cos maybe youd want something to happen when it starts or ends.
+
+after this i added the welcome_anim to a global_anims list and started working on the timeline feature (basically a function that plays all the anims one by one till the end). So for this to make sense i need to explain how arrays work in js (and yes, you can skip this too)
+
+	in js an array is just a fancy word for a list of items. All arrays have this method that allows you to loop through everything inside it called a 'forEach'. you can achieve the same thing with any other loop structure but its alot easier to do it this way for most cases.
+
+so i made the animation timeline feature by creating a setup that loops through all the animations in global_anims then it figures out if its loading something from the global_uis or just wants a fresh element, then it checks if its trying to play with its children or just the parent, then it adds the findings to an object that keeps track of what elements will be animated. now once all those steps are done we loop through the list of elements which i had to do some black magic to ensure it accounts for different parents and it just uses the keyframes and timing data already defined in the anim_obj setup. to make it account for staggering i also made it that it delays based on how much staggering you want.
+
+And with that it was done. Unfortunately i found out that blend modes dont work on animated objects but apart from that it was a pretty good system ill be happy to work with on all my future projects.
+
+Also i was thinking of creating a timeline setup where the anim_objs are represented like a video editing timeline like in blender but thats a sidequest for another day.
+
+so i made some animations and with that the page could now be considered alive, kinda. I mean if fancy autocomplete can be called conciousness then why not just call this webcode life, right
+
+Anyway have a great day, and I hope you learnt something new from this
