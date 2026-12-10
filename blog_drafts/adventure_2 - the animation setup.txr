@@ -33,6 +33,8 @@ after this i added the welcome_anim to a global_anims list and started working o
 
 so i made the animation timeline feature by creating a setup that loops through all the animations in global_anims then it figures out if its loading something from the global_uis or just wants a fresh element, then it checks if its trying to play with its children or just the parent, then it adds the findings to an object that keeps track of what elements will be animated. now once all those steps are done we loop through the list of elements which i had to do some black magic to ensure it accounts for different parents and it just uses the keyframes and timing data already defined in the anim_obj setup. to make it account for staggering i also made it that it delays based on how much staggering you want.
 
+I also added some preprocessing for the animations so that they can happen one after the other if required but thats a whole can of worms i dont wanna open again.
+
 And with that it was done. Unfortunately i found out that blend modes dont work on animated objects but apart from that it was a pretty good system ill be happy to work with on all my future projects.
 
 Also i was thinking of creating a timeline setup where the anim_objs are represented like a video editing timeline like in blender but thats a sidequest for another day.

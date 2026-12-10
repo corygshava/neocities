@@ -44,17 +44,19 @@
 			right: 0;
 			z-index: 3;
 		}
+
+		.navlinks a{opacity: 0;}
 	</style>
 </head>
 <body data-mode="dark_">
 	<div class="body_container">
 		<header>
-			<h1 class="welcome fancyhead flowline overflow" data-role="main_heading" style="opacity: 0;" data-mytext="welcome surfer">
-				<span>Welcome Surfer</span>
+			<h1 class="welcome fancyhead flowline overflow themeround" data-role="main_heading" style="opacity: 1;overflow: hidden;" data-mytext="welcome surfer">
+				<span style="opacity:0">Welcome Surfer</span>
 			</h1>
 
 			<div class="con">
-				<p>Hi, no idea how you got here but hope you find what youre looking for.</p>
+				<p data-role="greeting" style="opacity:0">Hi there, no idea how you got here but I hope you find what youre looking for.</p>
 				<div class="navlinks">
 					<a href="#" class="active">Bio</a>
 					<a href="#" data-runme="inform_not_ready">homedarium</a>
@@ -62,13 +64,13 @@
 					<a href="#" data-runme="inform_not_ready">gallerium</a>
 					<a href="#" data-runme="inform_not_ready">contacterium</a>
 					<a href="#" data-runme="inform_not_ready">compendium</a>
-					<a href="test.html">testivar</a>
+					<!-- <a href="test.html">testivar</a> -->
 				</div>
 			</div>
 		</header>
 
 		<div class="main" data-role="main_interface">
-			<div class="profile_section">
+			<div class="profile_section" style="display: none;">
 				<div class="photo slide-r">
 					<div class="polaroid">
 						<img src="./_local/imgs/use_profile_1.webp" class="profile_img" loading="lazy">
@@ -166,16 +168,18 @@
 		function init_uis() {
 			// get uis
 			let welcome_mat = document.querySelector('[data-role="main_heading"]');
+			let navlinks = document.querySelector('.navlinks');
 
 			// add shit to them if i need to
 			let txt = welcome_mat.dataset.mytext;
-			let outht = txt.split("").map(t => {let cl = t == " " ? "spacy-sm" : "";return mekTag('span',t,cl)}).join("");
+			let outht = txt.split("").map(t => {let cl = t == " " ? "spacy-sm" : "";let atr = 'style="opacity: 0"';return mekTag('span',t,cl,atr)}).join("");
 			welcome_mat.innerHTML = outht;
 
 			// add to the main ui thingy so i dont have to write 50 variables
 			global_uis = {
 				...global_uis,
 				welcome_mat,
+				navlinks,
 			};
 		}
 
@@ -200,6 +204,14 @@
 				{opacity: 0},
 				{opacity: 1}
 			];
+			let floatup = [
+				{opacity: 0, translate: '0 20px',},
+				{opacity: 1, translate: '0 0',},
+			];
+			let floatdown = [
+				{opacity: 0, translate: '0 -20px',},
+				{opacity: 1, translate: '0 0',},
+			];
 
 			// anim objects
 			let anim_obj = {
@@ -209,6 +221,10 @@
 				keyframes: fadein,
 				stagger: 0,
 				onstart_delay: 0,
+				autoplay_settings: {
+					after_last: true,
+				},
+				autoplay_settings: undefined,		// comment this line to give everything autoplay rules
 
 				onstart: () => {},
 				onend: () => {},
@@ -225,12 +241,14 @@
 				...anim_obj,
 				item: 'welcome_mat',
 				inner_sel: 'span',
-				keyframes: fadein,
+				keyframes: floatup,
 				stagger: 200,
 				onstart_delay: 1000,
 				timing: {
 					...dft_timing,
+					duration: 400,
 					delay: 1000,
+					easing: 'ease-out',
 				},
 				onstart: () => {
 					let mat = global_uis['welcome_mat'];
@@ -238,16 +256,89 @@
 					let spans = mat.querySelectorAll('span');
 					spans.forEach(s => {s.style.opacity = 0;});
 				}
+			};
+			let hitext_anim = {
+				...anim_obj,
+				keyframes: floatup,
+				autoplay_settings: {
+					after_last: true,
+					delay: (12 * welcome_inner_anim.stagger) - 100,
+				},
+				item: '[data-role="greeting"]',
+			}
+			let navlinks_anim = {
+				...hitext_anim,
+				item: 'navlinks',
+				inner_sel: 'a',
+				stagger: 300,
+				autoplay_settings: {
+					after_last: true,
+					// delay: 300,
+				},
+				onstart: () => {
+					let spans = global_uis['navlinks'].querySelectorAll('a');
+					spans.forEach(s => {s.style.opacity = 0;});
+				}
+			}
+			let profile_anim = {
+				...anim_obj,
+				item: '[data-role="main_interface"] .profile_section',
+				timing: {
+					...dft_timing,
+					// delay: -2000,
+				},
+				onstart: () => {
+					document.querySelector('[data-role="main_interface"] .profile_section').style.display = 'flex';
+				}
 			}
 
 			alert_info('adding to list');
 			// global_anims.push(welcome_anim);
 			global_anims.push(welcome_inner_anim);
+			global_anims.push(hitext_anim);
+			global_anims.push(navlinks_anim);
+			global_anims.push(profile_anim);
 		}
 
 		function play_anims() {
 			alert_info("playing anims");
 			let anims = global_anims;
+
+			let anim_dur = 0;
+			let prev = undefined;
+
+			anims.forEach((an, id) => {
+				let thedel = 0;
+				let a = JSON.parse(JSON.stringify(an));
+
+				if(a.autoplay_settings != undefined) {
+					if(a.autoplay_settings.after_last){
+						let dd = a.autoplay_settings.delay == undefined ? 0 : a.autoplay_settings.delay;
+
+						if(prev != undefined){
+							if(prev.autoplay_settings != undefined){
+								// dd += prev.autoplay_settings.delay;
+							}
+						}
+
+						// thedel += anim_dur + (dd) + a.timing.delay;
+						thedel = prev.after_cycle + dd;
+						a.timing.delay = thedel;
+					}
+				}
+
+				console.log('my timing', a.timing);
+
+				a.overall_delay = anim_dur;
+				anim_dur +=  a.timing.duration + a.timing.delay;
+				a.after_cycle = anim_dur;
+				prev = {...a};
+
+				console.log(`item ${id}`,a);
+				console.log(`duration`,anim_dur);
+
+				anims[id] = {...an,...a};
+			})
 
 			anims.forEach((f, n0) => {
 				let items = [];
@@ -291,12 +382,12 @@
 				// autoruns
 				f.my_end_timeout = setTimeout(() => {
 					f.onstart();
-				},f.onstart_delay);
+				},f.onstart_delay + f.timing.delay);
 
 				f.my_end_timeout = setTimeout(() => {
 					f.onend();
-				},total_runtime);
-			})
+				},total_runtime + f.timing.delay);
+			});
 		}
 	</script>
 </body>
