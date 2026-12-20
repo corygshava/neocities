@@ -1,0 +1,30 @@
+so by the time i was done with all this i had been writing down my feelings and achievements into some texr files (its not a typo thats what i call them to confuse bots). So i wanted to make a blogs section. i wanted to start with the homepage since all i had was a Bio but i guess i wanted to jump to the more complicated one first.
+
+The biggest issue i had apart from figuring out the design was figuring out how id be making the blogs. at first i thought i wanted to just type the html pages but considering there will be days where i would just want to type something and post it i thought it would be better if i just make a small app that will handle that for me at least. After running some tests i found out neocities allows users to upload json files so as long as i make the changes on my machine, write to a VF json and upload the file (and figure out how to split it so it doesnt take a day to load) and make it that my blog page just reads the json and sets everything up I should be able to make a blog creation app that (almost) anyone can use. Also it was the perfect time for me to actually make some server side project that wasnt for work.
+
+and so i began, the idea was to make an interface alot like my website with all the bells and whistles that came with it (basically some cool interfaces, simple yet effective backend and all the power of the cbl). so i went to pintereset but i guess 'blog maker UI' is too niche for me to get a good result so i went to my favourite chinese clanker to help me out (kimi), and before you roast me in the comments or the message board hear me out. I used it less like a magic box to give me a result and more like a way to get some design inspiration, the same way i use pinterest, but without the finding something cool and going down a rabbit hole of really cool photos then remembering you were looking for something 3 hours later.
+
+So i began by setting up the the statics as per usual. i wanted to go the SSR[server side rendering] route but i didnt want to make it any more complicated than it should be. So the idea was that it edits and adds blogs via a popup and it shows all blogs on screen and when a blog is clicked it generates the blog UI right on screen. This however meant i needed to figure out how the blogs will be stored, since i already had work stuff to do I decided to use the corian DB [a lightweight JSON based db i invented (without AI)] setup so i dont get fired for idling around.
+
+so with that figured out i started working on adding blogs. so i made the popup with the necessary details and started working on having the data submitted.
+
+on the data submission part i made it that it sends data to a php file that passes it to the corian DB setup so that it gets saved. This was quite straightforward and i was able to get the blog entries to save without much trouble (since i already figured it out in my other projects).
+
+Now came the tough part, i needed to figure out a way to get all the saved blogs and make them show up, so as per my usual i just yoinked a tool from my work stuff folder and used it to get data from the json file.
+
+For this part to make sense i need to tell you about something called an MVC framework (and yes, you can skip if you want, yes its very important i explain it first and yes its abit complicated and no its more theory than practical).
+
+	> so an MVC (Models, Views and Controllers) is basically a way to separate code such that certain parts interact with the database (Models), other parts handle data operations (Controllers) and the other parts handle what is shown to the user (Views). together they form the MVC framework.
+	> but in this setup you still have to figure out request routing, input management and how results are processed but thats basically the gist of it.
+	> in this case, i have Models (Corian DB setup), no Views (I said no to SSR) and no Controllers (yet), now back to the process
+
+first thing was modifying the backend to use MVC since it already had M but no V (no SSR) and i didnt want him to be lonely. so the way the backend works is that it has a router file that handles file routing so that i dont have to make 20 different folders. And i already made it to account for different requests meaning all i had to do was just modify that to account for requests for controllers, then in that request it figures out what method of that controller is being asked for and calls it. I did have to do abit of black magic to get it to work but im glad it worked out in the end.
+
+then i made the code for the controller itself to use the model to fetch data and return it back as a recognisable result. and with that i now had a controller setup i could use in all my later server based projects.
+
+so with that set up i had to bring in some classes from some of my work stuff. to make things faster those include
+	a data display class that handles getting information from the backend and show them to the user. (i also use it in my hypernote sideproject)
+
+anyway when all that was done all i did was set up functions for showing the blogs and doing some CRUD on them. and with that it was done. I havent uploaded it yet since i still havent registered a domain yet
+
+and with that i had a fully set up app that i can use to make blogs and stuff

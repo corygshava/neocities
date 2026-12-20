@@ -1,0 +1,25 @@
+{
+    "success": true,
+    "result": true,
+    "message": "gotten all blogs",
+    "sendme": [
+        {
+            "icon": "fa fa-chevron-up",
+            "valtype": "number",
+            "value": 14,
+            "label": "blog",
+            "pluralize": true
+        },
+        {
+            "icon": "fa fa-chevron-up",
+            "valtype": "number",
+            "value": 1,
+            "label": "with scripts",
+            "pluralize": false
+        }
+    ],
+    "runlog": [
+        "starting the procedure",
+        "gotten all blogs"
+    ]
+}
