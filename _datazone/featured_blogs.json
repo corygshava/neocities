@@ -1,0 +1,78 @@
+{
+    "success": true,
+    "result": false,
+    "message": "gotten all blogs",
+    "sendme": {
+        "current_page": 1,
+        "data": [
+            {
+                "title": "Thoughts on my website",
+                "body": " <!-- #featured -->\r\n\r\nso i was browsing the websites on neocities (i like to call them **neosites**) and i noticed that they were all amazing AF but then i had to get back to work and spent most of my time just browsing generic ass designs for my job. problem is I realised something: most of these websites look kind of samy (the ones for work, not the neosites obviously), and granted most of the designs i review before sending to a client are AI generated so they tend to have this somewhat samy look. so i just went through them and since the client usually just sends me whatever slop their own clanker made, i knew it was bound to end up in a recycle bin anyway. so i sent the drafts to the client and now i could go back to **neosurfing** (thats what i call checking out websites on neocities, hence the greeting up there \u261d\ud83c\udffe)\r\n\r\n\r\nSo after checking out some neosites I went to check my own. I swear i almost closed the tab thinking it was another one of the draft designs I use for work but i realised its my own site (mostly because of the greeting that i spent so much time figuring out that we're practically trauma bonded).\r\n\r\n\r\nBut all in all it was this feeling of being surrounded with so many interesting and creative designs that mine just felt, weirdly out of place *(alot like the feeling of putting a stickman drawing next to the mona lisa)*. like I know I didnt use AI to make it and that its probably the first time i've actually made something from scratch *(more like from the base hand coded UI setup i use for my side projects, and no, literally 0% of the code there is AI its all human bug filled code with very poor documentation)*.\r\n\r\n\r\nBut despite that the design still felt, uninspired, maybe even kinda soulless. which as a creative really made me doubt my own creativity. because I spend so much time clicking 'not interested' on anything the AI bros push and my argument is that everything they make feels uninspired and that its always just a soulless tech demo and not creative at all. but then here I am being given the chance to make something interesting but instead I just make the same thing i see everyone make.\r\n\r\n\r\nHonestly i dont see how i can make these designs any better than they are and I do try to add my own charm to it but it still feels like a powerpoint presentation at best and a slightly modified AI design at worst. but i guess its probably because so much of my work demands that I use AI that somewhere along the way that's the only thing my brain knows how to make now.\r\n\r\n\r\nIt sucks because if I took a screenshot of this site and showed it to someone who works in the tech industry, they'd say this is AI and I probably wont be able to beat the allegations if i tried. but still i want to keep working on it, because its helped me to do something i've never done in a very long time, actually enjoy what i'm making *(websites specifically, because i feel that way about everything else i do but i lost that feeling for websites some time ago and im glad i can fell like that again after so long)*.\r\n\r\n\r\nSo yeah, it might not be the most creative thing on the internet or on the **neoweb**, but its mine, and i guess thats enough. I'd also like to hear someone's opinion on this, which hopefully ill figure out how to do that soon. so **follow me** so you don't miss out \ud83d\ude09.\r\n\r\n\r\nheres my [neocities profile link](https:\/\/neocities.org\/site\/coryinspyres) if you wanna follow along with how my small corner of the internet evolves over time",
+                "xtracode": "",
+                "doctype": "md",
+                "id": "18",
+                "created_at": "2026-12-21T17:37:59+01:00",
+                "updated_at": "2026-12-21T19:21:38+01:00"
+            }
+        ],
+        "first_page_url": "http:\/\/localhost\/_hyperworks\/blog_maker\/cnt\/blog\/get_all?page=1",
+        "from": 1,
+        "last_page": 1,
+        "last_page_url": "http:\/\/localhost\/_hyperworks\/blog_maker\/cnt\/blog\/get_all?page=1",
+        "links": [
+            {
+                "url": null,
+                "label": " &laquo; Previous",
+                "page": null,
+                "active": false
+            },
+            {
+                "url": "http:\/\/localhost\/_hyperworks\/blog_maker\/cnt\/blog\/get_all?page=1",
+                "label": "1",
+                "page": 1,
+                "active": true
+            },
+            {
+                "url": null,
+                "label": "Next &raquo;",
+                "page": null,
+                "active": false
+            }
+        ],
+        "next_page_url": null,
+        "path": "http:\/\/localhost\/_hyperworks\/blog_maker\/cnt\/blog\/get_all",
+        "per_page": 20,
+        "prev_page_url": null,
+        "to": 1,
+        "total": 1
+    },
+    "runlog": [
+        "starting the procedure",
+        {
+            "titles found": [],
+            "blog body found": [
+                {
+                    "title": "Thoughts on my website",
+                    "body": " <!-- #featured -->\r\n\r\nso i was browsing the websites on neocities (i like to call them **neosites**) and i noticed that they were all amazing AF but then i had to get back to work and spent most of my time just browsing generic ass designs for my job. problem is I realised something: most of these websites look kind of samy (the ones for work, not the neosites obviously), and granted most of the designs i review before sending to a client are AI generated so they tend to have this somewhat samy look. so i just went through them and since the client usually just sends me whatever slop their own clanker made, i knew it was bound to end up in a recycle bin anyway. so i sent the drafts to the client and now i could go back to **neosurfing** (thats what i call checking out websites on neocities, hence the greeting up there \u261d\ud83c\udffe)\r\n\r\n\r\nSo after checking out some neosites I went to check my own. I swear i almost closed the tab thinking it was another one of the draft designs I use for work but i realised its my own site (mostly because of the greeting that i spent so much time figuring out that we're practically trauma bonded).\r\n\r\n\r\nBut all in all it was this feeling of being surrounded with so many interesting and creative designs that mine just felt, weirdly out of place *(alot like the feeling of putting a stickman drawing next to the mona lisa)*. like I know I didnt use AI to make it and that its probably the first time i've actually made something from scratch *(more like from the base hand coded UI setup i use for my side projects, and no, literally 0% of the code there is AI its all human bug filled code with very poor documentation)*.\r\n\r\n\r\nBut despite that the design still felt, uninspired, maybe even kinda soulless. which as a creative really made me doubt my own creativity. because I spend so much time clicking 'not interested' on anything the AI bros push and my argument is that everything they make feels uninspired and that its always just a soulless tech demo and not creative at all. but then here I am being given the chance to make something interesting but instead I just make the same thing i see everyone make.\r\n\r\n\r\nHonestly i dont see how i can make these designs any better than they are and I do try to add my own charm to it but it still feels like a powerpoint presentation at best and a slightly modified AI design at worst. but i guess its probably because so much of my work demands that I use AI that somewhere along the way that's the only thing my brain knows how to make now.\r\n\r\n\r\nIt sucks because if I took a screenshot of this site and showed it to someone who works in the tech industry, they'd say this is AI and I probably wont be able to beat the allegations if i tried. but still i want to keep working on it, because its helped me to do something i've never done in a very long time, actually enjoy what i'm making *(websites specifically, because i feel that way about everything else i do but i lost that feeling for websites some time ago and im glad i can fell like that again after so long)*.\r\n\r\n\r\nSo yeah, it might not be the most creative thing on the internet or on the **neoweb**, but its mine, and i guess thats enough. I'd also like to hear someone's opinion on this, which hopefully ill figure out how to do that soon. so **follow me** so you don't miss out \ud83d\ude09.\r\n\r\n\r\nheres my [neocities profile link](https:\/\/neocities.org\/site\/coryinspyres) if you wanna follow along with how my small corner of the internet evolves over time",
+                    "xtracode": "",
+                    "doctype": "md",
+                    "id": "18",
+                    "created_at": "2026-12-21T17:37:59+01:00",
+                    "updated_at": "2026-12-21T19:21:38+01:00"
+                }
+            ],
+            "parsed_stuff": [
+                {
+                    "title": "Thoughts on my website",
+                    "body": " <!-- #featured -->\r\n\r\nso i was browsing the websites on neocities (i like to call them **neosites**) and i noticed that they were all amazing AF but then i had to get back to work and spent most of my time just browsing generic ass designs for my job. problem is I realised something: most of these websites look kind of samy (the ones for work, not the neosites obviously), and granted most of the designs i review before sending to a client are AI generated so they tend to have this somewhat samy look. so i just went through them and since the client usually just sends me whatever slop their own clanker made, i knew it was bound to end up in a recycle bin anyway. so i sent the drafts to the client and now i could go back to **neosurfing** (thats what i call checking out websites on neocities, hence the greeting up there \u261d\ud83c\udffe)\r\n\r\n\r\nSo after checking out some neosites I went to check my own. I swear i almost closed the tab thinking it was another one of the draft designs I use for work but i realised its my own site (mostly because of the greeting that i spent so much time figuring out that we're practically trauma bonded).\r\n\r\n\r\nBut all in all it was this feeling of being surrounded with so many interesting and creative designs that mine just felt, weirdly out of place *(alot like the feeling of putting a stickman drawing next to the mona lisa)*. like I know I didnt use AI to make it and that its probably the first time i've actually made something from scratch *(more like from the base hand coded UI setup i use for my side projects, and no, literally 0% of the code there is AI its all human bug filled code with very poor documentation)*.\r\n\r\n\r\nBut despite that the design still felt, uninspired, maybe even kinda soulless. which as a creative really made me doubt my own creativity. because I spend so much time clicking 'not interested' on anything the AI bros push and my argument is that everything they make feels uninspired and that its always just a soulless tech demo and not creative at all. but then here I am being given the chance to make something interesting but instead I just make the same thing i see everyone make.\r\n\r\n\r\nHonestly i dont see how i can make these designs any better than they are and I do try to add my own charm to it but it still feels like a powerpoint presentation at best and a slightly modified AI design at worst. but i guess its probably because so much of my work demands that I use AI that somewhere along the way that's the only thing my brain knows how to make now.\r\n\r\n\r\nIt sucks because if I took a screenshot of this site and showed it to someone who works in the tech industry, they'd say this is AI and I probably wont be able to beat the allegations if i tried. but still i want to keep working on it, because its helped me to do something i've never done in a very long time, actually enjoy what i'm making *(websites specifically, because i feel that way about everything else i do but i lost that feeling for websites some time ago and im glad i can fell like that again after so long)*.\r\n\r\n\r\nSo yeah, it might not be the most creative thing on the internet or on the **neoweb**, but its mine, and i guess thats enough. I'd also like to hear someone's opinion on this, which hopefully ill figure out how to do that soon. so **follow me** so you don't miss out \ud83d\ude09.\r\n\r\n\r\nheres my [neocities profile link](https:\/\/neocities.org\/site\/coryinspyres) if you wanna follow along with how my small corner of the internet evolves over time",
+                    "xtracode": "",
+                    "doctype": "md",
+                    "id": "18",
+                    "created_at": "2026-12-21T17:37:59+01:00",
+                    "updated_at": "2026-12-21T19:21:38+01:00"
+                }
+            ]
+        },
+        "gotten all blogs"
+    ]
+}

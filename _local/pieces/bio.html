@@ -1,0 +1,40 @@
+			<div class="profile_section" style="display: none;" data-role="bio_ui">
+				<div class="photo slide-r">
+					<div class="polaroid">
+						<img src="./_local/imgs/profile_fin.webp" class="profile_img" loading="lazy">
+						<div class="fx">
+							<div class="fx1"></div>
+							<div class="fx2"></div>
+							<div class="fx3"></div>
+						</div>
+						<div class="caption">
+							<h2>Cory Inspyres</h2>
+							<span class="handwriting_">just another human trying to live before i die</span>
+						</div>
+					</div>
+				</div>
+				<div class="profile_desc slide-l_ tilt_in_right">
+					<h2>Bio</h2>
+					<p>
+						Hi, im Cory. Im an introvert hence the no actual picture on my page
+					</p>
+					<p>
+						Im a <b>25</b> year old young man born and raised in Kenya. I make <b class="themetxt">Animations</b> and games as a hobby and i make systems and websites as a job.
+					</p>
+					<p>
+						I want to be able to make pieces of art that will inspire and make people feel better no matter their situation, even if its just for a little while, 
+						how will I do that? well even I dont know 😅.
+						but join me as i try to do it anyway
+					</p>
+				</div>
+			</div>
+
+			<script>
+				// alert('renduring');
+
+				window['runOnAwake'] = () => {
+					let mui = document.querySelector(`[data-role="bio_ui"]`);
+
+					mui.style.display = 'flex';
+				}
+			</script>

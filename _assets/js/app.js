@@ -241,7 +241,7 @@ var confirm_toggler = undefined;
 
 	curfun = fetch_ui;
 	if(window[curfun] == undefined){
-		window[curfun] = async (p,dta = {},mt = 'POST',skipappend = false,use_as_is=false) => {
+		window[curfun] = async (p,dta = {},mt = 'POST',skipappend = false,use_as_is=false, quiet = false) => {
 			try{
 				let now = new Date();
 				let mkey = `${pref_prefix}[${p}]`;
@@ -266,7 +266,10 @@ var confirm_toggler = undefined;
 						let isvalid = true;
 
 						if(usecache && isvalid){
-							alert_dark('loading from cache');
+							if(!quiet){
+								alert_dark('loading from cache');
+							}
+
 							return local_cache.html;
 						} else {
 							if(!usecache){
@@ -285,7 +288,9 @@ var confirm_toggler = undefined;
 				}
 
 				alert_silent({to: p,data: dta,method: mt});
-				alert_info('loading from server, please wait');
+				if(!quiet){
+					alert_info('loading from server, please wait');
+				}
 
 				const prff = JSON.parse(localStorage.getItem(pref_auth));
 

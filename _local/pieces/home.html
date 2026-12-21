@@ -1,0 +1,245 @@
+<style>
+	/* blog card */
+		[data-mode="dark"]{
+			--shade: 0 0 12px rgba(0, 0, 0, 0.9);
+		}
+		[data-mode="light"]{
+			--shade: 0 0 12px rgba(120, 120, 120, 0.2);
+		}
+		.blog_card{
+			padding: 12px;
+			background: var(--clr-panelbg);
+			position: relative;
+			box-shadow: var(--shade);
+			cursor: pointer;
+		}
+		.blog_card .blog_part{
+			box-shadow: var(--shade);
+			translate: 0 0;
+			padding: 12px;
+			background: var(--clr-panelbg);
+		}
+		.blog_card:hover .blog_part{
+			translate: 0 -40%;
+		}
+		.blog_card .hed{
+			font-size: 1.4rem;
+			font-weight: 800;
+			padding: 12px 0;
+			display: block;
+			color: var(--themecolor);
+		}
+		.blog_card .body_preview{
+			display: -webkit-box;
+			-webkit-line-clamp: 4;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+			margin: 0 0 16px 0;
+		}
+
+		.blog_card .decorations{
+			/*pointer-events: ;*/
+			overflow: hidden;
+			position: absolute;
+		    top: 0;
+		    left: 0;
+		    width: 100%;
+		    height: 100%;
+			--r: 75deg;
+		}
+		.blog_card .decorations::before,.blog_card .decorations::after  {
+		    content: '';
+		    position: absolute;
+		    top: 0;
+		    left: 0;
+		    width: 120%;
+		    height: 100%;
+		    /*aspect-ratio: 1;*/
+		    transform: skewX(var(--r)) translateX(-50%);
+		    background: var(--clr-panelbg);
+		    box-shadow: var(--shade);
+		    z-index: 1;
+		}
+		.blog_card .decorations::after {
+		    transform: skewX(calc(var(--r) * -1)) translateX(50%);
+		}
+		.blog_card .decorations .newmarker, .blog_card .decorations .catmarker{
+			color: #fff;
+			--mc: black;
+			background: red;
+			position: absolute;
+			right: 0;
+			bottom: 0;
+			padding: 8px;
+			/*border: 3px dotted var(--mc);*/
+			border: 3px dotted currentColor;
+			translate: -16px -25px;
+			rotate: 24deg;
+			font-weight: 800;
+			letter-spacing: 2px;
+			z-index: 2;
+		}
+		.blog_card:hover .decorations .newmarker{
+			/*translate: 0 0;*/
+			/*rotate: 0deg;*/
+		}
+		.blog_card .decorations .catmarker {
+			background: black;
+			/*opacity: 0.7;*/
+		    --c: yellow;
+		    translate: -83px -70%;
+		    rotate: -24deg;
+		    border: 3px dotted var(--c);
+		    color: var(--c);
+		    scale: .8;
+		}
+
+	/* overlay */
+		.over_{
+			flex-direction: column;
+			justify-content: flex-start;
+			align-items: center;
+			background: var(--clr-bg);
+			/*pointer-events: none;*/
+		}
+		.over_.show{
+			/**/
+			display: flex !important;
+		}
+		.over_ .modal-content{
+			height: 100%;
+			width: 100%;
+			/*max-width: 850px;*/
+			padding: 24px;
+			box-shadow: var(--shade);
+			background: var(--clr-panelbg2);
+			pointer-events: all;
+			border-radius: 0px;
+			overflow: hidden auto;
+		}
+		.over_ .modal-dialog {
+		    margin: 24px 0 !important;
+		    width: 100%;
+		    max-width: 850px;
+		    background: transparent;
+		    display: flex;
+		    align-items: center;
+		    justify-content: center;
+		    height: 90vh;
+		    /* background: red; */
+		}
+</style>
+
+			<div>
+				<div class=" w3-center">
+					<h1 class="h1 spacy-sm">Homedarium</h1>
+					<!-- <hr> -->
+				</div>
+				<section class="two-piece">
+					<div class="piece flowline right">
+						<div class="mythumb sm tilt_in_left">
+							<img src="./_local/imgs/profile_fin.webp" class="profile_img" loading="lazy">
+							<div class="fx">
+								<div class="fx1"></div>
+								<div class="fx2"></div>
+								<div class="fx3"></div>
+							</div>
+						</div>
+					</div>
+					<div class="piece-l px-4 flow gap-sm left _centerline tilt_in_right">
+						<span>So this is the homepage, basically the main menu for this whole website</span>
+						<span>
+							so im still working on this site and theres alot of stuff i havent implemented yet. below is a link to my bio if you havent read it yet, anywway now you can see all the other stuff this site has to offer (its not alot though).
+						</span>
+
+						<div>
+							<button class="mybtn outline" onclick="run_menu_op(0)">read bio <i class="fa fa-angle-double-right"></i></button>
+						</div>
+					</div>
+				</section>
+
+				<div class="w3-center mt-4">
+					<h3>Latest blog entries</h3>
+					<span>click to open</span>
+				</div>
+				<section class="two-piece">
+					<div class="piece-l spacy-sm" data-role="blogs_holder">
+						
+					</div>
+					<div class="piece spacy-sm">
+						<div class="mythumb sm tilt_in_right right">
+							<img src="./_local/imgs/profile_fin.webp" class="profile_img" loading="lazy">
+							<div class="fx">
+								<div class="fx1"></div>
+								<div class="fx2"></div>
+								<div class="fx3"></div>
+							</div>
+						</div>
+					</div>
+				</section>
+			</div>
+
+			<script>
+				window['killOnLeave'] = [
+					'loaded_blogs',
+					'blogs_ui'
+				];
+				window['runOnAwake'] = () => {
+					alert_info('loading featured blogs');
+
+					dyna_uis['blogs_ui'] = document.querySelector(`[data-role="blogs_holder"]`);
+
+					get_featured_blogs();
+				}
+
+				window['get_featured_blogs'] = () => {
+					console.log('dyna', dyna_uis);
+					let holder = window['dyna_uis'].blogs_ui;
+
+					console.log('holder', holder);
+
+					holder.innerHTML = mekDiv(mekDiv('','loader'),'spacy-lg flow centroid');
+
+					const load_links = () => {
+						window[fetch_bypass]('./_datazone/featured_blogs.json',{},'GET',true,true).then(d => {
+							do_next(d.sendme.data);
+						})
+					}
+
+					const do_next = (data) => {
+						window['loaded_blogs'] = data;
+
+						render_loaded_blogs(data);
+					}
+
+					const render_loaded_blogs = (d) => {
+						let outht = '';
+
+						d.forEach((d,id) => {
+							outht += `
+								<div class="blog_card tilt_in_left" style="${mekstagger(200, id + 1)}" onclick="read_blog(${id},'loaded_blogs')">
+									<div class="blog_part">
+										<span class="hed">${d.title}</span>
+										<div class="body_preview">
+											${d.body.substr(0,400)}
+										</div>
+
+										<div>
+											<!-- <button class="mybtn outline">read more <i class="fa fa-angle-double-right"></i></button> -->
+											<a href="#">read more</a>
+										</div>
+									</div>
+									<div class="decorations">
+										<div class="newmarker">NEW!</div>
+										<div class="catmarker">DIARY</div>
+									</div>
+								</div>
+							`;
+						})
+
+						holder.innerHTML = outht;
+					}
+
+					load_links();
+				}
+			</script>

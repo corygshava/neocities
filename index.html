@@ -11,6 +11,7 @@
 	<link href="./widgets.css" rel="stylesheet" type="text/css" media="all">
 
 	<link href="./_assets/css/coryG_base.css" rel="stylesheet" type="text/css" media="all">
+	<link href="./_assets/css/coryG_UIOps.css" rel="stylesheet" type="text/css" media="all">
 	<link href="./_assets/css/fa-all.css" rel="stylesheet" type="text/css" media="all">
 	<link href="./_assets/css/w3.css" rel="stylesheet" type="text/css" media="all">
 	<link href="./_assets/css/coryG_UIOps.css" rel="stylesheet" type="text/css" media="all">
@@ -20,6 +21,7 @@
 
 	<script src="./_assets/_vendor/jquery-3.6.0.min.js"></script>
 	<script src="./_assets/_vendor/bootstrap.min.js"></script>
+	<script src="./_assets/_vendor/marked.min.js"></script>
 
 	<script src="./_assets/js/toappend.js"></script>
 	<script src="./_assets/js/customalerter.js"></script>
@@ -42,35 +44,105 @@
 			height: auto;
 			bottom: 30px;
 			right: 0;
-			z-index: 3;
+			z-index: 6;
+		}
+
+		[data-role="main_interface"]{
+			position: relative;
 		}
 
 		.navlinks a{opacity: 0;}
+		[data-shown="0"]{display: none}
+		[data-mywarn]{
+			position: absolute;
+			top: 0;
+			right: 0;
+			padding: 8px;
+		}
+		.main{
+			max-width: 1280px;
+		}
+
+
+		.mythumb.sm{
+			--s: 120px;
+		}
+		.mythumb.right{
+			--r: 12deg;
+		}
+		.mythumb{
+			--r: -10deg;
+			--s: 200px;
+			position: relative;
+			border-radius: var(--roundness);
+			max-width: var(--s);
+			rotate: var(--r);
+			overflow: hidden;
+		}
+
+		section.two-piece{
+			display: flex;
+			flex-direction: row;
+			flex-wrap: wrap;
+			gap: 12px;
+			padding: 24px;
+			--s_sm: 300px;
+			--s_lg: 600px;
+		}
+		section.two-piece .piece{
+			max-width: var(--s_sm);
+			flex: 1 0 var(--s_sm);
+		}
+		section.two-piece .piece-l{
+			max-width: var(--s_lg);
+			flex: 1 1 var(--s_lg);
+		}
+
+		.mybtn{
+			padding: 8px 12px;
+			transform: skewX(-10deg);
+		}
+
+		[data-role="blog_container"]{
+			max-height: 75vh;
+			overflow: hidden auto;
+			padding: 12px 0;
+			font-size: 1.2rem;
+			font-weight: normal;
+		}
+		[data-role="blog_container"] b,[data-role="blog_container"] strong{
+			color: orange;
+		}
+		[data-role="blog_container"] i, [data-role="blog_container"] em{
+			color: var(--seccolor);
+		}
 	</style>
 </head>
 <body data-mode="dark_">
 	<div class="body_container">
-		<header>
+		<header class="flow center">
 			<h1 class="welcome fancyhead flowline overflow themeround" data-role="main_heading" style="opacity: 1;overflow: hidden;" data-mytext="welcome surfer">
 				<span style="opacity:0">Welcome Surfer</span>
 			</h1>
 
 			<div class="con">
-				<p data-role="greeting" style="opacity:0">Hi there, no idea how you got here but I hope you find what youre looking for.</p>
+				<div class="collapse show" data-role="greeting" style="opacity:0">
+					<div class="spacy-sm">Hi there, no idea how you got here but I hope you find what youre looking for.</div>
+				</div>
 				<div class="navlinks">
-					<a href="#" class="active">Bio</a>
-					<a href="#" data-runme="inform_not_ready">homedarium</a>
-					<a href="#" data-runme="inform_not_ready">Blogatassium</a>
-					<a href="#" data-runme="inform_not_ready">gallerium</a>
-					<a href="#" data-runme="inform_not_ready">contacterium</a>
-					<a href="#" data-runme="inform_not_ready">compendium</a>
+					<a href="#Bio" data-runme="load_menu_item" data-myid="0" class="active">Bio</a>
+					<a href="#homedarium" data-runme="load_menu_item" data-myid="1">homedarium</a>
+					<a href="#Blogaria" data-runme="load_menu_item" data-myid="2">Blogaria</a>
+					<a href="#gallerium" data-runme="load_menu_item" data-myid="3">gallerium</a>
+					<a href="#contacterium" data-runme="load_menu_item" data-myid="4">contacterium</a>
+					<a href="#compendium" data-runme="load_menu_item" data-myid="5">compendium</a>
 					<!-- <a href="test.html">testivar</a> -->
 				</div>
 			</div>
 		</header>
 
 		<div class="main" data-role="main_interface">
-			<div class="profile_section" style="display: none;">
+			<div class="profile_section w3-hide_" style="display: none;">
 				<div class="photo slide-r">
 					<div class="polaroid">
 						<img src="./_local/imgs/profile_fin.webp" class="profile_img" loading="lazy">
@@ -85,7 +157,7 @@
 						</div>
 					</div>
 				</div>
-				<div class="profile_desc slide-l">
+				<div class="profile_desc slide-l_ tilt_in_right">
 					<h2>Bio</h2>
 					<p>
 						Hi, im Cory. Im an introvert hence the no actual picture on my page
@@ -100,7 +172,13 @@
 					</p>
 				</div>
 			</div>
+
+			<div class="w3-hide">
+			
+			</div>
 		</div>
+
+		<div class="w3-hide" data-role="dynacode"></div>
 	</div>
 
 	<div class="flow gap-sm spacy-tn" style="position: fixed;bottom: 20%;left: 0;z-index: 3;">
@@ -109,7 +187,13 @@
 	</div>
 
 	<div class="widgets_overlay">
-		<div class="dial_1 slide-l" id="mydial_1">
+		<div class="w3-hide">
+			<h3 class=" text-center spacy-sm">My widgets</h3>
+		</div>
+		<div class="dial_1 slide-l" id="mydial_1" data-shown="1">
+			<div class="w3-display-topright" style="z-index: 3;">
+				<button class="btn circle_btn w3-black" data-toggler='#mydial_1' data-onshow="flex"><i class="fa fa-times"></i></button>
+			</div>
 			<svg class="dials_gfx border_" viewbox="0 0 248 248">
 				<defs>
 					<mask id="ticks_mask">
@@ -160,15 +244,38 @@
 		<div><span class="signature">CoryInspyres</span></div>
 	</footer>
 
+	<div class="popups">
+		<div class="over_ modal fade" data-role="page_overlay">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content lg tilt_in_left" style="opacity: 0; animation-delay: 200ms;animation-fill-mode: forwards;" data-role="blog_reader_ui">
+					<div class="w3-display-topright">
+						<button data-dismiss="modal" class="mybtn trans spacy-sm"><i class="fa fa-times"></i></button>
+					</div>
+					<div class="bloggg">
+						<!-- blog contents -->
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<button id="view_blog_modal" class="mybtn outline w3-hide" data-toggle="modal" data-target='[data-role="page_overlay"]'>see modal</button>
+	</div>
+
 	<script>
 		let dial_1 = {};
 		window['global_uis'] = {};			// important uis
 		window['global_anims'] = [];		// all my anims
+		window['dyna_uis'] = {};
 
 		function init_uis() {
 			// get uis
 			let welcome_mat = document.querySelector('[data-role="main_heading"]');
 			let navlinks = document.querySelector('.navlinks');
+			let main_ui = document.querySelector('[data-role="main_interface"]');
+			let main_code = document.querySelector('[data-role="dynacode"]');
+			let greeting = document.querySelector('[data-role="greeting"]');
+			let blog_reader_ui = document.querySelector('[data-role="blog_reader_ui"] .bloggg');
+			let blog_modal_btn = document.querySelector('#view_blog_modal');
 
 			// add shit to them if i need to
 			let txt = welcome_mat.dataset.mytext;
@@ -180,12 +287,17 @@
 				...global_uis,
 				welcome_mat,
 				navlinks,
+				dyna_ui: main_ui,
+				dynacode: main_code,
+				greeting,
+				read_blog_btn: blog_modal_btn,
+				blog_reader_ui
 			};
 		}
 
 		function init_anims() {
 			// this should run after init_uis to prevent the world from freezing to death
-			alert_info("starting anims");
+			alert_silent("starting anims");
 
 			// initiacolitrix
 			let dft_timing = {
@@ -272,8 +384,12 @@
 				inner_sel: 'a',
 				stagger: 300,
 				autoplay_settings: {
-					after_last: true,
+					// after_last: true,
 					// delay: 300,
+				},
+				timing: {
+					...dft_timing,
+					delay: 2000,
 				},
 				onstart: () => {
 					let spans = global_uis['navlinks'].querySelectorAll('a');
@@ -292,7 +408,7 @@
 				}
 			}
 
-			alert_info('adding to list');
+			alert_silent('adding to list');
 			// global_anims.push(welcome_anim);
 			global_anims.push(welcome_inner_anim);
 			global_anims.push(hitext_anim);
@@ -388,6 +504,206 @@
 					f.onend();
 				},total_runtime + f.timing.delay);
 			});
+		}
+
+		let ui_paths = {
+			'bio' : './_local/pieces/bio.html',
+			'homedarium' : './_local/pieces/home.html',
+			// 'blogs' : './_local/pieces/blog.html',
+		};
+		let curpage = 'bio';
+
+		function randomItem(arr) {
+			return arr[Math.floor(arr.length * Math.random())];
+		}
+
+		function load_menu_item(el) {
+			if(!(el instanceof HTMLElement)){
+				alert_danger('dont do that again, thanks')
+				return;
+			}
+
+			let id = el.dataset.myid;
+
+			if(id == undefined){
+				alert_warning('this shouldnt happen');
+				return;
+			}
+
+			let key = '';
+			Object.keys({...ui_paths}).forEach((k,n) => {if(n==id){key=k}});
+
+			// list of responses if i havent made the page
+			let warning_2 = [
+				'I havent made that yet',
+				'great, now i know you want to see that page',
+				'um, this is awkward',
+				'damn, i also thought that would work',
+				'so, i guess you you want to see that page too',
+				'hey, what if you try again',
+				'[a random message from me]',
+			];
+
+			if(key == ''){
+				if(!el.dataset.hasxtra){
+					el.innerHTML += mekTag('i','','fa fa-exclamation-circle w3-tag w3-orange w3-animate-zoom','data-mywarn');
+					el.dataset.hasxtra = "yes";
+				}
+
+				alert_warning(randomItem(warning_2),7);
+				return;
+			}
+
+			if(key == curpage){
+				alert_info("thats where you are, its even highlighted");
+				return;
+			}
+
+			curpage = key;
+
+			alert_info(`loading ${key}`);
+
+			update_menu_links(Number(id));
+			load_this_ui(ui_paths[key]);
+		}
+
+		function run_menu_op(n) {
+			let naver = global_uis['navlinks'];
+			let links = naver.querySelectorAll('a[data-runme="load_menu_item"]');
+			links[n % links.length].click();
+		}
+
+		function update_menu_links(n) {
+			if(!(typeof n == 'number')){
+				alert_danger('[menulinks] pass a number here')
+				return;
+			}
+
+			let naver = global_uis['navlinks'];
+			let links = naver.querySelectorAll('a[data-runme="load_menu_item"]');
+
+			links.forEach((l,id) => {l.classList.remove('active');if(id == n){l.classList.add('active')}});
+		}
+
+		function load_this_ui(p, greet=false) {
+			let dynaui = global_uis.dyna_ui;
+			let dynacode = global_uis.dynacode;
+			let greeting = global_uis.greeting;
+
+			dynaui.innerHTML = mekDiv(mekDiv('','loader'),'centroid spacy-mg');
+
+			const load_stuff = () => {
+				window[fetch_ui](p,'','GET',true,true,true).then((d) => {
+					render_ui(d);
+					alert_info('data fetched');
+				})
+			}
+
+			const render_ui = (ht) => {
+				dynaui.innerHTML = ht;
+
+				let cl = greet ? 'show' : 'hide';
+				$('[data-role="greeting"]').collapse(cl);
+
+				compile_the_js();
+			}
+
+			const compile_the_js = () => {
+				// run leaving setup before we purge the current code setup
+				run_leaving_setup();
+				window['dyna_uis'] = {};
+
+				let scripts = dynaui.querySelectorAll('script');
+				let outcode = '';
+
+				scripts.forEach(s => {outcode+= s.innerHTML;s.innerHTML = '// vonverted'});
+
+				dynacode.innerHTML = '';
+				let code = document.createElement('script');
+				code.textContent = outcode;
+
+				dynacode.appendChild(code);
+				run_awake_setup();
+			}
+
+			const run_awake_setup = () => {
+				let autorun = window['runOnAwake'];
+				if(autorun != undefined){
+					if(typeof autorun == 'function'){
+						autorun();
+					}
+				}
+			}
+
+			const run_leaving_setup = () => {
+				let tokill = window['killOnLeave'];
+
+				if(tokill != undefined){
+					if(typeof tokill == 'object'){
+						if(typeof tokill.forEach == 'function'){
+							tokill.forEach(d => {
+								delete(window[d]);
+							});
+						}
+					}
+				}
+
+				let autorun = window['runOnLeave'];
+				if(autorun != undefined){
+					if(typeof autorun == 'function'){
+						autorun();
+					}
+				}
+			}
+
+			setTimeout(() => {
+				load_stuff();
+			}, 1700 + (1200 * Math.random()));
+		}
+	</script>
+
+	<script>
+		function read_blog(id,list){
+			let thelist = window[list];
+			let blog = undefined;
+
+			if(!(typeof thelist == 'object')){
+				alert_danger('invalid list reference');
+				return;
+			}
+
+			thelist.forEach((b, n) => {
+				if(n == id){
+					blog = b;
+				}
+			})
+
+			if(blog == undefined){
+				alert_danger('blog was banished to the shadow realm',8);
+				return;
+			}
+
+			let theui = global_uis.blog_reader_ui;
+			theui.innerHTML = `
+				<div class="w3-center" data-subrole="blog_heading">
+					<h2>${blog.title}</h2>
+				</div>
+				<section class="border-top" data-role="blog_container">
+					<div data-subrole="blog_content">
+						${marked.parse(blog.body)}
+					</div>
+					<div data-subrole="blog_image"></div>
+				</section>
+			`;
+
+			let btn = global_uis.read_blog_btn;
+			btn.click();
+
+			setTimeout(() => {
+				let d = document.querySelector('[data-role="blog_container"]');
+
+				d.querySelectorAll('a').forEach(a => {a.target = "_blank"})
+			}, 300)
 		}
 	</script>
 </body>

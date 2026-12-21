@@ -1,0 +1,17 @@
+so now that i had a somewhat functional page, i decided to work on the navigation links
+
+so for this part to make sense i have to explain a few things (and yes, its absolutely necessary).
+
+> So theres this thing called an API call, which is a fancy word for a code that sends a request to a server then the server sends back a response which the code then does stuff with. it used to go by the badass name AJAX (Asynchronous Javascript And Xml) but they downgraded it to the san francisco bay area lingo some time in the 2010s
+
+> also did i just spoil my age by saying *lingo*, i guess its another reminder that im actually an unc now 😂
+
+anyway my idea was to use this SSR setup where I write the html on the main page just to see how it will look like, then i put the html in a separate file, then i use an API call to get the html and show it to the user. I also wanted for there to be some kind of empty global overlays that can be populated with html like widgets, guestbooks or any other things i may think of adding later, but thats a future me problem.
+
+So i started off by creating a dictionary of stuff, basically a map for telling a function where a certain page is. I also set up this really elaborate easter egg setup where you'd get different responses based on what error you have, most people wont get that error but the ones who will will definitely have a chuckle or 2, i think. I also made it that you can be shown which link you clicked on and it didnt work.
+
+After that was setting up the updating of the navlinks which was fairly easy since all it took was just 3 lines of code and a blank line coz i actually read my code.
+
+then came the part i was really excited for, the SSR setup. Normally id steal some code from my other side projects but i really wanted to set it up all over again and maybe even make some tricks along the way. so it started with modifying the global_uis from adventure_1 (told you it would come in handy) to include the div for dynamic_ui (the html code that will be fetched in the API call) and another for dynamic_code (the js in the html that needs to be prepared carefully so it actually runs).
+
+after this all i did was put the dynamic_ui in a loading state and make the API call setup to get the html file (the file itself is passed via a function argument,its lazy but it works), then it would put the html inside the dynaui and run some black magic to make the js code actually run. I also made it that it runs an awake function like in unity  that runs automatically when all the JS is loaded.
