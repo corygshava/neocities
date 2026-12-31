@@ -1,6 +1,7 @@
 // code for the dials
 	window['dials_data'] = {};
 	window['dials_inters'] = {};
+
 	class dials{
 		static family = [];
 		uis = {};
